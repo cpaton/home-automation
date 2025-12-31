@@ -27,7 +27,7 @@ services:
     # network_mode: host
 
   mosquitto:
-    image: eclipse-mosquitto
+    image: eclipse-mosquitto:2.0.22
     container_name: mosquitto
     volumes:
       - /opt/mosquitto:/mosquitto
