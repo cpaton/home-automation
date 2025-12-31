@@ -83,7 +83,7 @@ services:
 
   # https://github.com/abraunegg/onedrive/tree/master
   onedrive:
-    image: driveone/onedrive:debian
+    image: driveone/onedrive:2.5-debian
     container_name: onedrive
     restart: unless-stopped
     environment:
