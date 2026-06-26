@@ -48,7 +48,9 @@ try {
         }
         @{
             Path = "/opt/esphome/"
-            ExcludePatterns = @()
+            ExcludePatterns = @(
+                ".esphome"
+            )
         }
         @{
             Path = "/opt/ewelink/"
