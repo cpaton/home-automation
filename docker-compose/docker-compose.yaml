@@ -92,8 +92,6 @@ services:
     environment:
       ONEDRIVE_UID: 1000
       ONEDRIVE_GID: 1000
-      ONEDRIVE_UPLOADONLY: 1
-      ONEDRIVE_SINGLE_DIRECTORY: home-automation-backup
       ONEDRIVE_DRYRUN: 0
     volumes:
       - /opt/home-automation/onedrive/config:/onedrive/conf
