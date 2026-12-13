@@ -1,0 +1,70 @@
+name: steam-headless
+
+services:
+  desktop:
+    image: josh5/steam-headless:2@sha256:c60f4d7243a4d94515f722441fff90b752413bf6a45bb221c9a4ed55bc4d9108
+    container_name: steam-headless
+    hostname: bee-gaming
+    restart: unless-stopped
+    networks:
+      trusted-lan:
+        ipv4_address: "${STEAM_HEADLESS_IP:?Set STEAM_HEADLESS_IP in /opt/steam-headless/.env}"
+    dns:
+      - 192.168.0.1
+    dns_search:
+      - lan
+    cpus: 8.0
+    mem_limit: 12g
+    cap_add:
+      - DAC_READ_SEARCH
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_NICE
+      - SYS_PTRACE
+    security_opt:
+      - apparmor:unconfined
+      - seccomp=unconfined
+      - systempaths=unconfined
+      - writable-cgroups=true
+    cgroup: private
+    stop_signal: SIGRTMIN+3
+    stop_grace_period: 30s
+    pids_limit: 8192
+    shm_size: 2gb
+    tty: true
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      INITIAL_DISPLAY_WIDTH: '1920'
+      INITIAL_DISPLAY_HEIGHT: '1080'
+      INITIAL_DISPLAY_REFRESH: '60'
+      SHUI_ENCODER: amd-vaapi
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+      - /dev/fuse:/dev/fuse
+      - /dev/uinput:/dev/uinput
+      - /dev/uhid:/dev/uhid
+    device_cgroup_rules:
+      - 'c 13:* rwm'
+    tmpfs:
+      - /run
+      - /run/lock
+      - /tmp
+      - /dev/input:rw,dev,mode=0755
+    volumes:
+      - /etc/localtime:/run/host-localtime:ro
+      - /sys/devices/virtual/input:/sys/devices/virtual/input:ro
+      - /opt/steam-headless/state:/var/lib/steam-headless
+      - /opt/steam-headless/journal:/var/log/journal
+      - /opt/steam-headless/home:/home/steamheadless
+      - /opt/steam-headless/games:/mnt/games
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+networks:
+  trusted-lan:
+    external: true
+    name: lan

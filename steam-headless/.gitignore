@@ -1,0 +1,4 @@
+# Runtime files must live under /opt/steam-headless, not this checkout.
+.env
+data/
+__pycache__/
